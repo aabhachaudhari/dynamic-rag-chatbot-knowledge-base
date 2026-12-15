@@ -19,9 +19,11 @@ of previous questions in the same session.
 Long answers may be cut off at chunk boundaries. If a concept spans
 multiple paragraphs, only one chunk is returned as the answer.
 
-### 5. Static knowledge base
-The vector database must be manually rebuilt after adding new sources.
-There is no real-time or automatic update mechanism.
+### 5. Rebuilds are full and URL content is cached
+`scheduler.py` re-runs `ingest.py` every 24 hours, which rebuilds the whole index
+(there is no incremental update). Because `url_loader.py` returns the cached copy
+in `data/url_cache/` whenever one exists, a scheduled rebuild does not re-download
+web pages; delete the cache to pick up changed pages.
 
 ### 6. English only
 The embedding model (`all-MiniLM-L6-v2`) is optimized for English.
@@ -32,7 +34,9 @@ Performance on other languages is not guaranteed.
 ## Planned Improvements
 
 - [ ] Add multi-turn conversation memory
-- [ ] Support automatic re-ingestion when sources change
+- [ ] Refresh cached URLs on scheduled rebuilds (cache expiry)
+- [ ] Incremental indexing instead of full rebuilds
+- [ ] Add an LLM generation step that answers from the retrieved chunks with citations
 - [ ] Experiment with larger embedding models for better accuracy
 - [ ] Add a simple web UI using Streamlit
 - [ ] Support more file types (`.docx`, `.csv`)
