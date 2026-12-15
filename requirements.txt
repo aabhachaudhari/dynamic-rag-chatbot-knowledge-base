@@ -1,0 +1,8 @@
+sentence-transformers>=2.2
+faiss-cpu>=1.7.4
+numpy>=1.24
+pypdf>=3.0
+requests>=2.31
+beautifulsoup4>=4.12
+lxml>=4.9
+schedule>=1.2

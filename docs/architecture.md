@@ -4,7 +4,7 @@
 
 ### Stage 1 — Ingestion (`ingest.py`)
 1. Reads content from `data/sample.txt`, PDFs in `sources/`, and URLs in `data/urls.txt`
-2. Splits content into overlapping text chunks (3 sentences per chunk)
+2. Splits content into non-overlapping chunks of 3 sentences each
 3. Passes each chunk through the `all-MiniLM-L6-v2` sentence transformer
 4. Generates a 384-dimensional embedding vector for each chunk
 5. Stores all vectors in a FAISS `IndexFlatIP` (cosine similarity index)
@@ -27,7 +27,7 @@
 
 ## Folder Structure
 ```
-knowledge_chatbot/
+dynamic-rag-chatbot-knowledge-base/
 │
 ├── data/
 │   ├── sample.txt          ← local knowledge file
@@ -39,7 +39,8 @@ knowledge_chatbot/
 │
 ├── ingest.py               ← builds the vector database
 ├── chatbot.py              ← question answering interface
-└── url_loader.py           ← URL fetching and cleaning
+├── url_loader.py           ← URL fetching and cleaning
+└── scheduler.py            ← re-runs ingest.py every 24 hours
 ```
 
 ---

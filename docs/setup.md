@@ -12,13 +12,13 @@
 
 ### Step 1 — Clone the repository
 ```bash
-git clone https://github.com/yourusername/dynamic-chatbot-knowledge-base.git
-cd dynamic-chatbot-knowledge-base
+git clone https://github.com/aabhachaudhari/dynamic-rag-chatbot-knowledge-base.git
+cd dynamic-rag-chatbot-knowledge-base
 ```
 
 ### Step 2 — Install dependencies
 ```bash
-pip install sentence-transformers faiss-cpu pypdf numpy requests beautifulsoup4 lxml
+pip install -r requirements.txt
 ```
 
 ### Step 3 — Add your sources
@@ -54,5 +54,6 @@ https://en.wikipedia.org/wiki/Git
 Whenever you add new files or URLs, rebuild the database:
 ```bash
 rmdir /s /q data\url_cache    # Windows
+rm -rf data/url_cache          # macOS / Linux
 python ingest.py
 ```

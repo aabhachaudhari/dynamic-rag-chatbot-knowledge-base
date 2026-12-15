@@ -2,6 +2,8 @@
 
 ## Test Results
 
+> These results come from a manual run: questions were typed into `chatbot.py` and the answers checked by hand. There is no automated evaluation script in this repository yet, so the numbers cannot be reproduced automatically.
+
 Tested against 16 questions across all ingested sources.
 
 | Category | Questions Tested | Correct | Confidence Avg |
@@ -25,7 +27,7 @@ The chatbot correctly returned `I don't know (not in my sources)` for:
 - "What is cricket?"
 - "Who won the World Cup?"
 
-**No hallucinations observed.** The bot never fabricates answers.
+Because the system returns stored text rather than generating new text, it cannot invent an answer; the main failure mode is returning a related but wrong chunk.
 
 ---
 
